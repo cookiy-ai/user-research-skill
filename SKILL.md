@@ -5,9 +5,11 @@ description: >
   user mentions user research, user interviews, discussion guides, interview guides, research plans,
   qualitative research, quantitative research, user surveys, survey design, usability studies,
   participant recruitment, research synthesis, interview transcripts, research reports, running
-  studies with AI, or explicitly mentions Cookiy AI. Also trigger when users want to talk to
+  studies with AI, Cookiy AI, or 1M Voices (One Million Voices). Also trigger when users want to talk to
   customers, conduct discovery research, create a study or survey, analyze interview data, run
-  AI-moderated interviews, or collect survey responses. Covers the full lifecycle: planning studies,
+  AI-moderated interviews, collect survey responses, or find answers or insights from the
+  human layer (interviews with real people conducted by Cookiy Labs' 1M Voices project).
+  Covers the full lifecycle: planning studies,
   creating discussion guides, running AI-moderated interviews (real or synthetic) via Cookiy,
   designing and distributing surveys, and synthesizing results into reports.
 ---
@@ -26,6 +28,7 @@ Infer the intent/stage from context.
 | Explicitly wants a study plan, screening questionnaire, or discussion guide | [Route A: Plan a Study](#route-a-plan-a-study) |
 | Has transcripts/notes, needs a report | [Route B: Synthesize](#route-b-synthesize-a-report) |
 | Explicitly mentions Cookiy AI | [Route C: Cookiy](#route-c-run-with-cookiy) |
+| Mentions 1M Voices or wants answers or insights from Cookiy Labs' interviews with real people around the world | [Route D: 1M Voices](#route-d-search-1m-voices) |
 | Other | [Orchestration](#orchestration) |
 
 If ambiguous, ask one clarifying question.
@@ -62,6 +65,14 @@ After completion, offer to run the study via Cookiy (Route C).
 **When:** User wants to do anything on the Cookiy platform — run qual or quant studies, check status, pull data, manage studies, or any other platform interaction.
 
 **Do:** Follow [`references/cookiy/cookiy.md`](references/cookiy/cookiy.md).
+
+---
+
+## Route D: Search 1M Voices
+
+**When:** The user wants to find out what interviews with real people can tell them about a question or topic.
+
+**Do:** Follow [1M Voices Insights](references/one-million-voices/onemillionvoice.md).
 
 ---
 

@@ -78,19 +78,27 @@ Use it for **general-purpose research** (design research plans, interview guides
 
 ---
 
+## Search 1M Voices
+
+Ask your agent to search [1M Voices](https://1mvoices.com/), a growing collection of real interviews across countries and languages from Cookiy Labs. No login or API key required.
+
+> “Search 1M Voices for what shoppers say about choosing between price and quality.”
+
+---
+
 ## Install
 
 ### Claude Cowork / Code Desktop
 
 1. `Customize` > `Personal Plugins` > `+` > `Create Plugin` > `Add marketplace`, input `cookiy-ai/user-research-skill`, click `Sync`
 2. `Plugins` > `Personal` > `user-research-skill`, click `+` on `User research`
-3. (**Claude Cowork only**) Enable network access: `Profile` (bottom left) > `Settings` > `Capabilities` > `Code execution and file creation` > turn on `Allow network egress`, then set `Domain allowlist` to `All domains` — or add `s-api.cookiy.ai` under `Additional allowed domains`.
+3. (**Claude Cowork only**) Enable network access: `Profile` (bottom left) > `Settings` > `Capabilities` > `Code execution and file creation` > turn on `Allow network egress`, then set `Domain allowlist` to `All domains` — or add `s-api.cookiy.ai`, `1mvoices.com`, and `app.1mvoices.com` under `Additional allowed domains`.
 
 ### Claude Chat Desktop
 
 1. Download the [Skill ZIP file](https://github.com/cookiy-ai/user-research-skill/releases/download/latest/user-research-cookiy-skill.zip)
 2. In the app: `Customize` > `Skills` > `+` > `Create Skill` > `Upload a skill`
-3. Enable network access: `Profile` (bottom left) > `Settings` > `Capabilities` > `Code execution and file creation` > turn on `Allow network egress`, then set `Domain allowlist` to `All domains` — or add `s-api.cookiy.ai` under `Additional allowed domains`.
+3. Enable network access: `Profile` (bottom left) > `Settings` > `Capabilities` > `Code execution and file creation` > turn on `Allow network egress`, then set `Domain allowlist` to `All domains` — or add `s-api.cookiy.ai`, `1mvoices.com`, and `app.1mvoices.com` under `Additional allowed domains`.
 
 ### Claude Code Terminal
 
