@@ -1,8 +1,8 @@
 <!-- Part of the Cookiy user-research skill · https://github.com/cookiy-ai/user-research-skill -->
 
-# Cookiy AI — End-to-End User Research via CLI
+# Cookiy — End-to-End User Research via CLI
 
-Cookiy AI automates the full user research lifecycle — both qualitative (via AI-moderated
+Cookiy automates the full user research lifecycle — both qualitative (via AI-moderated
 interviews) and quantitative (via user surveys). Use the installed `cookiy` command from
 `@cookiyai/cookiy-cli` for all platform operations.
 
@@ -18,14 +18,7 @@ npm install -g @cookiyai/cookiy-cli
 
 ## Authentication
 
-The CLI needs a saved access token. If any command returns an auth error — no token, expired token,
-or a response containing a login URL — handle it like this:
-
-1. Tell the user they need to sign in. The login URL is shown in the CLI error output. Include this
-   URL in your message so the user can open it directly, and ask them to copy the access token back
-   to you once logged in.
-2. Use the `save-token` CLI command to save it.
-3. Automatically re-run the command that originally failed.
+If sign-in is required, share the CLI's login URL. `cookiy save-token` saves the token locally.
 
 ---
 
@@ -49,18 +42,6 @@ creation and ask whether to adjust the interview questions or study content.
 | Qualitative Research | [`cookiy-qual.md`](cookiy-qual.md) | Study creation, discussion guides, real participant recruitment, synthetic user interviews, reports — the full interview study workflow |
 | Quantitative Research | [`cookiy-quant.md`](cookiy-quant.md) | Survey form creation, real participant recruitment, report — the full survey workflow |
 | Billing | [`cookiy-billing.md`](cookiy-billing.md) | Payment (costs) and billing related guidance and operations |
-
----
-
-## CLI Commands
-
-### Auth
-
-**save-token** — Store an access token obtained from browser sign-in.
-
-```
-cookiy save-token <access_token>
-```
 
 ---
 
