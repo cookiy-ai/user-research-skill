@@ -1,10 +1,10 @@
 <!-- Part of the Cookiy user-research skill · https://github.com/cookiy-ai/user-research-skill -->
 
-![Cookiy AI](assets/logo.svg)
+![Cookiy Labs](assets/logo.svg)
 
-# Cookiy AI — Open-Source User Research Skill for AI Agents
+# User Research by Cookiy Labs
 
-**Cookiy AI User Research Skill** is the open-source, MIT-licensed agent skill powered by the world's first agentic AI user researcher. Plan, run, and synthesize real user research — qualitative interviews and quantitative surveys — without leaving your AI agent.
+Search [1M Voices](https://1mvoices.com/), a public library of interviews with people around the world. Plan a study, recruit participants, and run AI-moderated interviews or surveys with Cookiy — without leaving your AI agent.
 
 **The human layer in the AI stack** — give any AI agent direct access to real human opinions, experiences, and decision-making.
 
@@ -12,9 +12,9 @@
 
 > ### 👋 New here? Start at [**Cookiy.ai**](https://cookiy.ai)
 >
-> This repo is the **skill for AI agents** (Claude Code, CodeX, Cursor, etc.). If you want to experience the full product yourself, head to our official website — **[Cookiy.ai](https://cookiy.ai) is built for humans**, and it's the easiest way to try it. ✨
+> Want to see Cookiy in action before installing anything? [Open the Cookiy web app](https://cookiy.ai) to design a study, review your interview guide, and watch interviews as they happen.
 >
-> Once you log in on the website, the **web app and this CLI skill are fully connected** — studies, participants, and results stay in sync across both.
+> **Your agent and the web app share the same studies.** Start in Claude Code, Codex, or Cursor, then open Cookiy to review participants, replay interviews, and share the report with your team.
 
 ---
 
@@ -61,9 +61,13 @@ https://github.com/user-attachments/assets/78b2964d-e100-4ea1-b19d-3b51fab3ae1d
 
 ## What is this?
 
-An AI agent skill that enables any AI platform to **plan, run, and synthesize user research** — both qualitative (interviews) and quantitative (surveys) — without leaving the conversation.
+**User Research by Cookiy Labs** is an open-source, MIT-licensed skill for running **qualitative interviews and quantitative surveys** in your AI agent. Describe what you want to learn in plain language, and your agent can take the study from research design to a shareable report.
 
-Use it for **general-purpose research** (design research plans, interview guides, synthesize reports), or connect to **Cookiy AI** to run **end-to-end studies** with real or synthetic participants.
+**Start with what people have already said.** Search [1M Voices](https://1mvoices.com/) across countries and languages, compare groups, and follow each quote back to its interview. Turn what you learn into a research plan, screener, and interview guide. No Cookiy account or API key required.
+
+**Need answers from your own audience?** [Connect to Cookiy](https://cookiy.ai/agent-skill/) to put that plan into action. Recruit real participants who match your criteria or invite your own customers. Cookiy moderates interviews, asks follow-up questions, and delivers a study report you can check against transcripts and recordings. Then run a multilingual survey to see how common each finding is.
+
+For broad audiences, you could hear from your **[first respondent in about 30 minutes](https://cookiy.ai/intro-for-agent.txt)** and have results in hours. Timing depends on the audience and sample size.
 
 ---
 
@@ -71,10 +75,11 @@ Use it for **general-purpose research** (design research plans, interview guides
 
 | | Capability | Description |
 |---|---|---|
-| **Plan** | Research Planning | Generates research plans, screening questionnaires, and interview guides |
-| **Synthesize** | Report Synthesis | Turns raw interview transcripts into evidence-backed reports with codebooks, personas, and prioritized findings |
-| **Qual** | Qualitative Studies | AI-moderated interviews with real or synthetic participants, via Cookiy AI |
-| **Quant** | Quantitative Surveys | Multi-language surveys with conditional logic, respondent recruitment, and results — via Cookiy AI |
+| **Search** | 1M Voices | Find interview excerpts, compare groups, and trace findings to their sources |
+| **Plan** | Research design | Draft a research plan, screening questionnaire, and interview guide |
+| **Pilot** | Synthetic interviews | Test the guide with AI personas and refine your questions before recruiting real people |
+| **Qual** | AI-moderated interviews | Recruit real participants, run interviews in parallel, and review the study report alongside transcripts and recordings |
+| **Quant** | Multilingual surveys | Screen respondents, branch questions based on earlier answers, and track results for each question |
 
 ---
 
@@ -84,6 +89,10 @@ Ask your agent to search [1M Voices](https://1mvoices.com/), a growing collectio
 
 > “Search 1M Voices for what shoppers say about choosing between price and quality.”
 
+Want to know whether the same trade-off applies to **your product**? Keep going in the same conversation.
+
+> “Turn those findings into a study for people who bought running shoes in the last month. Show me the interview guide, how many people match, and the recruitment cost before we launch.”
+
 ---
 
 ## Install
@@ -91,7 +100,7 @@ Ask your agent to search [1M Voices](https://1mvoices.com/), a growing collectio
 ### Claude Cowork / Code Desktop
 
 1. `Customize` > `Personal Plugins` > `+` > `Create Plugin` > `Add marketplace`, input `cookiy-ai/user-research-skill`, click `Sync`
-2. `Plugins` > `Personal` > `user-research-skill`, click `+` on `User research`
+2. `Plugins` > `Personal`, click `+` on `User Research by Cookiy Labs`
 3. (**Claude Cowork only**) Enable network access: `Profile` (bottom left) > `Settings` > `Capabilities` > `Code execution and file creation` > turn on `Allow network egress`, then set `Domain allowlist` to `All domains` — or add `s-api.cookiy.ai`, `1mvoices.com`, and `app.1mvoices.com` under `Additional allowed domains`.
 
 ### Claude Chat Desktop
@@ -104,9 +113,11 @@ Ask your agent to search [1M Voices](https://1mvoices.com/), a growing collectio
 
 ```bash
 /plugin marketplace add cookiy-ai/user-research-skill
-/plugin install user-research@cookiy-ai
+/plugin install cookiy-user-research@cookiy-ai
 /reload-plugins
 ```
+
+**Upgrading from `user-research`?** Run `/plugin marketplace update cookiy-ai` and `/reload-plugins`. If the plugin is missing, run the install command above with the new name.
 
 **Optional — enable auto-update:** `/plugin`, then choose `Marketplaces` tab > `cookiy-ai` > `Enable auto-update`
 
@@ -122,7 +133,7 @@ Or follow your agent's skill installation instructions to install manually.
 
 ## Usage
 
-- Type `/user-research-cookiy` to explicitly invoke the skill.
+- In Claude Code, use `/cookiy-user-research:user-research-cookiy` for the plugin or `/user-research-cookiy` for a standalone skill install.
 - Or just describe your research goal — your agent will load the skill automatically based on semantic matching.
 
 ---
@@ -132,14 +143,11 @@ Or follow your agent's skill installation instructions to install manually.
 > *"I want to understand why users churn after onboarding"*
 > — Designs a research plan, screener, and interview guide targeting early-stage drop-off.
 
-> *"Here are 20 interview transcripts, give me a report"*
-> — Runs a five-phase synthesis pipeline and produces a structured report with themes and personas.
+> *"Interview 10 developers who recently switched CI/CD tools. What made them switch?"*
+> — Previews the recruitment pool and cost. Once you approve, Cookiy recruits developers and conducts the interviews. Ask your agent for the study report and links to the recordings.
 
-> *"Run a study on how developers choose CI/CD tools"*
-> — Via Cookiy AI: creates the study, runs AI-moderated interviews, and delivers the report.
-
-> *"Survey 200 users about feature satisfaction"*
-> — Via Cookiy AI: designs a survey, recruits respondents, and collects results.
+> *"Survey 200 users about feature satisfaction. Ask dissatisfied users what they would change."*
+> — Builds a branching survey, recruits respondents after approval, and shows how answers break down by question.
 
 ---
 
@@ -151,4 +159,4 @@ Or follow your agent's skill installation instructions to install manually.
 
 ## License
 
-[MIT](LICENSE) — Cookiy AI
+[MIT](LICENSE)
