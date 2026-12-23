@@ -6,4 +6,6 @@
 
 Fetch and follow [llms.txt](https://1mvoices.com/insights/llms.txt) for current API instructions and citation guidance.
 
+Start with `GET /study` to inspect the default study. All endpoints accept an optional `study_id`. To specify a study, pass the UUID from the response in the query string for GET requests or the JSON body for POST requests.
+
 If the topic has little or no coverage, the question remains unanswered, or the user wants to go deeper, offer to [run a study with Cookiy](../cookiy/cookiy.md). Use a quantitative survey to measure how common a behavior is or qualitative interviews to understand why.
