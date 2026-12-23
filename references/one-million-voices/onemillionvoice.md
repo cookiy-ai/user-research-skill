@@ -10,23 +10,38 @@ If the user hasn’t shared a topic or question yet, ask in their language, “W
 
 Base URL: `https://app.1mvoices.com/api/insights/v1`
 
-`study_id` is optional on all endpoints. Omit it to use the default study. If provided, pass the UUID in the query string for GET or the JSON body for POST.
+`study_id` is optional on all endpoints. Omit it to use the default study. If provided, pass the UUID in the query string for GET or the JSON body for POST. `GET /studies` lists the studies you can pass.
 
 No login, cookies, API key or payment required. Use HTTPS. Send POST bodies as JSON with `Content-Type: application/json`. Read successful results from `{"ok":true,"data":...}`. Send only the fields documented below.
 
 ### Start with the question
 
-1. Fetch `GET /study`. Match the user's topic to the actual question text, eligible respondents and coded variables. Check the meaning of each tag before counting it.
-2. Use `POST /sql` for statistics. Count respondents once per group. Report a numerator and a denominator for each share.
-3. Use `POST /search` for examples from the same question and group. For an independent sample, select random respondents with SQL.
-4. Use `GET /interviews/{interview_id}` to read related answers before citing a respondent. Write the conclusion in the user's language. Include the evidence, uncertainty and source links.
+1. Fetch `GET /studies`. Match the user's topic and target audience to the study descriptions.
+2. For each relevant study, fetch `GET /study` with its `study_id`. Use that same ID for every subsequent request for the study. Match the question wording, eligible respondents and coded variables to the user's question. Check each tag's definition before counting.
+3. Use `POST /sql` for statistics. Count respondents once per group. Report a numerator and a denominator for each share.
+4. Use `POST /search` for examples from the same question and group. For an independent sample, select random respondents with SQL.
+5. Use `GET /interviews/{interview_id}` to read related answers before citing a respondent. Write the conclusion in the user's language. Include the evidence, uncertainty and source links.
+
+Each study has its own respondents, questions, variables and tables. Compute each figure within one study. Never add counts or average shares across studies.
+
+When several studies apply, query each and organize one answer by finding. Support each finding with the relevant figures and quotes across studies. Explain who was asked for each figure. Name a study only if the user asks or if differences in who was asked explain why two figures differ.
 
 The examples below use **synthetic** data. Replace example codes, column names, labels and IDs with values from live responses. The illustrative question is “How common were boots among buyers in Japan and Canada, and what did people say about them?”
 
-### GET /study
+### GET /studies
 
 ```sh
-curl -sS https://app.1mvoices.com/api/insights/v1/study
+curl -sS https://app.1mvoices.com/api/insights/v1/studies
+```
+
+Read `data.studies`, ordered by interview count, largest first. Each study has `study_id`, `name`, `description`, `interview_count`, `first_interview_at` and `last_interview_at`.
+
+### GET /study
+
+Set `study_id` to the UUID selected from `data.studies`.
+
+```sh
+curl -sS "https://app.1mvoices.com/api/insights/v1/study?study_id=00000000-0000-4000-8000-000000000001"
 ```
 
 The response includes `study_id`. Here is a subset of an illustrative response.
@@ -54,7 +69,7 @@ Send `sql`, one read-only PostgreSQL 17 SELECT (up to 16,384 characters). Joins,
 
 ```sh
 curl -sS https://app.1mvoices.com/api/insights/v1/sql -H 'Content-Type: application/json' -d @- <<'JSON'
-{"sql":"SELECT i.country, count(*) AS base, count(*) FILTER (WHERE 'boots' = ANY(i.items)) AS buyers FROM interview i JOIN answer a ON a.interview_id = i.id WHERE a.question_code = 'Q01' AND a.status = 'answered' AND cardinality(i.items) > 0 AND i.country IN ('Japan','Canada') GROUP BY i.country ORDER BY i.country"}
+{"study_id":"00000000-0000-4000-8000-000000000001","sql":"SELECT i.country, count(*) AS base, count(*) FILTER (WHERE 'boots' = ANY(i.items)) AS buyers FROM interview i JOIN answer a ON a.interview_id = i.id WHERE a.question_code = 'Q01' AND a.status = 'answered' AND cardinality(i.items) > 0 AND i.country IN ('Japan','Canada') GROUP BY i.country ORDER BY i.country"}
 JSON
 ```
 
@@ -67,7 +82,7 @@ Divide buyers by base for each country. Here the base includes people who answer
 For qualitative work read a random sample with this alternative POST body. Record the sample size. A fresh draw may differ.
 
 ```json
-{"sql":"SELECT interview_id, answer_en FROM answer WHERE question_code = 'Q01' AND status = 'answered' ORDER BY random() LIMIT 20"}
+{"study_id":"00000000-0000-4000-8000-000000000001","sql":"SELECT interview_id, answer_en FROM answer WHERE question_code = 'Q01' AND status = 'answered' ORDER BY random() LIMIT 20"}
 ```
 
 SQL returns at most 200 rows. Decimal values and very large integers may be strings. For more rows use a stable unique ORDER BY with LIMIT and OFFSET, advancing by the number received. Use aggregates for totals.
@@ -83,7 +98,7 @@ SQL returns at most 200 rows. Decimal values and very large integers may be stri
 
 ```sh
 curl -sS https://app.1mvoices.com/api/insights/v1/search -H 'Content-Type: application/json' -d @- <<'JSON'
-{"query":"Shopping for boots","question_codes":["Q01"],"keywords":"boots","cohort_sql":"SELECT i.id FROM interview i JOIN answer a ON a.interview_id = i.id WHERE a.question_code = 'Q01' AND a.status = 'answered' AND i.country = 'Japan' AND 'boots' = ANY(i.items)","limit":1}
+{"study_id":"00000000-0000-4000-8000-000000000001","query":"Shopping for boots","question_codes":["Q01"],"keywords":"boots","cohort_sql":"SELECT i.id FROM interview i JOIN answer a ON a.interview_id = i.id WHERE a.question_code = 'Q01' AND a.status = 'answered' AND i.country = 'Japan' AND 'boots' = ANY(i.items)","limit":1}
 JSON
 ```
 
@@ -98,7 +113,7 @@ Repeat for the other country. If results are empty, check exact labels, relax ke
 Use the UUID from a match or SQL row. Optional `question_codes` is a comma-separated list of up to 200 codes, for example `?question_codes=Q04,Q04a`. Omit it for all structured answers in guide order.
 
 ```sh
-curl -sS 'https://app.1mvoices.com/api/insights/v1/interviews/00000000-0000-4000-8000-000000000002?question_codes=Q01'
+curl -sS 'https://app.1mvoices.com/api/insights/v1/interviews/00000000-0000-4000-8000-000000000002?study_id=00000000-0000-4000-8000-000000000001&question_codes=Q01'
 ```
 
 ```json
@@ -115,7 +130,7 @@ Cite the returned `source_url` beside each example, e.g. [Interview, Japan](http
 
 ### Limits and recovery
 
-Allow 120 requests per minute per IP across all four endpoints, with a burst capacity of 120 and refill of two per second. For SQL and search, `truncated: true` means more rows matched than were returned. The row budget is 512 KiB. Each included answer is complete.
+Allow 120 requests per minute per IP across endpoints, with a burst capacity of 120 and refill of two per second. For SQL and search, `truncated: true` means more rows matched than were returned. The row budget is 512 KiB. Each included answer is complete.
 
 Example failure: `{"ok":false,"error":{"message":"Not found.","details":{"reason":"not_found"}}}`.
 
