@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "cookiy": {
+      "url": "https://s-api.cookiy.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://s-api.cookiy.ai/oauth/authorize",
+            "tokenUrl": "https://s-api.cookiy.ai/oauth/token",
+            "registrationUrl": "https://s-api.cookiy.ai/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "workspace"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

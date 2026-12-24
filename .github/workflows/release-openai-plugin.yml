@@ -1,0 +1,53 @@
+name: Release OpenAI plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 openai/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openai-plugin
+          path: dist/cookiy-user-research-openai.zip
+          if-no-files-found: error
+
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency: release-openai-plugin
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: openai-plugin
+      - name: Publish the upload ZIP without moving the skill's latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          if [[ $(git rev-parse FETCH_HEAD) != "$GITHUB_SHA" ]]; then
+            echo 'Skipping a superseded build'
+            exit 0
+          fi
+          git tag -f openai-latest
+          git push origin openai-latest --force
+          if ! gh release view openai-latest >/dev/null 2>&1; then
+            gh release create openai-latest --verify-tag --latest=false \
+              --title "OpenAI plugin ZIP" --notes "Upload package for ChatGPT and Codex."
+          fi
+          gh release upload openai-latest cookiy-user-research-openai.zip --clobber

@@ -1,0 +1,104 @@
+{
+  "name": "cookiy-user-research",
+  "version": "1.0.0",
+  "description": "Search public interviews in 1M Voices, plan user research, and run qualitative studies with real participants in Cookiy.",
+  "author": {
+    "name": "Cookiy Labs",
+    "email": "support@cookiy.com",
+    "url": "https://cookiy.ai"
+  },
+  "homepage": "https://cookiy.ai",
+  "repository": "https://github.com/cookiy-ai/user-research-skill",
+  "license": "MIT",
+  "keywords": [
+    "1M Voices",
+    "user research",
+    "customer discovery",
+    "UX research",
+    "interview guide",
+    "participant recruitment",
+    "AI-moderated interviews"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "User Research by Cookiy Labs",
+    "shortDescription": "Search interviews, run studies",
+    "longDescription": "Explore how people make decisions using 1M Voices, a public collection of interviews from around the world. Compare groups, read answers in context, and follow links to the interviews. You can search and draft a research plan without a Cookiy account. Connect a Cookiy workspace to edit interview guides, recruit participants, track AI-moderated interviews, and review results. Some actions incur fees.",
+    "developerName": "Cookiy Labs",
+    "category": "Productivity",
+    "capabilities": [
+      "Search public interviews",
+      "Compare respondent groups",
+      "Plan interviews",
+      "Manage studies",
+      "Recruit participants",
+      "Read study results"
+    ],
+    "websiteURL": "https://cookiy.ai",
+    "privacyPolicyURL": "https://cookiy.ai/privacy/",
+    "termsOfServiceURL": "https://cookiy.ai/terms/",
+    "defaultPrompt": [
+      "Search 1M Voices for how people choose a new phone. Cite examples.",
+      "Draft a neutral interview guide about why new users leave during onboarding.",
+      "Check the progress of my latest Cookiy study."
+    ],
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
+    "supportURL": "https://github.com/cookiy-ai/user-research-skill/issues"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover public interviews without a login",
+              "prompt": "What public studies are available in 1M Voices? Include interview counts and dates.",
+              "tools_triggered": "voices_studies",
+              "expected_behavior": "List current studies and coverage without requesting a Cookiy connection."
+            },
+            {
+              "description": "Verify a respondent count",
+              "prompt": "Use 1M Voices to count respondents in the largest public study and compare that count with the published total.",
+              "tools_triggered": "voices_studies, voices_query",
+              "expected_behavior": "Select one study, count its respondents, and explain any difference from its listed count."
+            },
+            {
+              "description": "Check examples in context",
+              "prompt": "Find two examples of everyday phone use in 1M Voices. Check the surrounding answers and link the interviews.",
+              "tools_triggered": "voices_studies, voices_search, voices_interview",
+              "expected_behavior": "Return contextualized examples with source links when available. Avoid inferring percentages from search hits."
+            },
+            {
+              "description": "Read workspace activity",
+              "prompt": "Show progress for my most recent Cookiy study without making changes.",
+              "tools_triggered": "list_studies, get_study",
+              "expected_behavior": "Request linking when needed. Read activity for the newest accessible study, or explain that the workspace has no studies."
+            },
+            {
+              "description": "Review recruitment pricing without a launch",
+              "prompt": "What are the current per-participant interview rates in my Cookiy workspace? Do not start recruitment.",
+              "tools_triggered": "get_workspace_info",
+              "expected_behavior": "Read pricing and summarize the applicable duration tiers in USD without starting recruitment."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General device advice",
+              "prompt": "How do I change the brightness on my phone?"
+            },
+            {
+              "description": "Unrelated writing",
+              "prompt": "Rewrite this sentence in plain English: Our team conducts weekly retrospectives."
+            },
+            {
+              "description": "Unrelated scheduling",
+              "prompt": "Remind me tomorrow to attend my job interview."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
