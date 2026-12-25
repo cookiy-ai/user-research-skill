@@ -1,0 +1,28 @@
+{
+  "name": "cookiy-user-research",
+  "displayName": "User Research by Cookiy Labs",
+  "description": "Search a vast, growing library of real interviews to learn what people think and do, or run your own AI-moderated study from recruitment to report.",
+  "author": {
+    "name": "Cookiy Labs",
+    "email": "support@cookiy.com",
+    "url": "https://cookiy.ai"
+  },
+  "homepage": "https://cookiy.ai",
+  "repository": "https://github.com/cookiy-ai/user-research-skill",
+  "license": "MIT",
+  "keywords": [
+    "1M Voices",
+    "user research",
+    "customer discovery",
+    "UX research",
+    "interview guide",
+    "participant recruitment",
+    "AI-moderated interviews"
+  ],
+  "icon": "./assets/logo.png",
+  "supportUrl": "https://github.com/cookiy-ai/user-research-skill/issues",
+  "privacyPolicyUrl": "https://cookiy.ai/privacy/",
+  "termsOfServiceUrl": "https://cookiy.ai/terms/",
+  "version": "2.0.0",
+  "documentationUrl": "https://github.com/cookiy-ai/user-research-skill/tree/claude-plugin/plugins/cookiy-research"
+}

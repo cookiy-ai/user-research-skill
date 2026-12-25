@@ -1,17 +1,3 @@
----
-name: qualitative-research-planner
-description: >
-  Creates professional qualitative research plans including research plans, screening questionnaires,
-  and interview guides. Use this skill whenever the user wants to plan user research, design an
-  interview study, create a discussion guide, draft screening questions, set up a usability study,
-  prepare for qualitative interviews, or design a contextual inquiry or diary study. Trigger on
-  phrases like "research plan", "interview guide", "screening questionnaire", "user study",
-  "qualitative research", "usability test plan", "participant recruitment", "contextual inquiry",
-  "diary study", "discovery research", or when the user describes wanting to talk to users/customers
-  to learn something. Also trigger when the user has a vague research goal and needs help turning
-  it into a structured study plan, or when they need help with research analysis approaches.
----
-
 <!-- Part of the Cookiy user-research skill · https://github.com/cookiy-ai/user-research-skill -->
 # Qualitative Research Planner
 
