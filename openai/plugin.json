@@ -1,7 +1,7 @@
 {
   "name": "cookiy-user-research",
   "version": "1.0.0",
-  "description": "Search public interviews in 1M Voices, plan user research, and run qualitative studies with real participants in Cookiy.",
+  "description": "Search thousands of real interviews to learn what people think and do, or run your own study from recruitment to report.",
   "author": {
     "name": "Cookiy Labs",
     "email": "support@cookiy.com",
@@ -23,8 +23,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "User Research by Cookiy Labs",
-    "shortDescription": "Search interviews, run studies",
-    "longDescription": "Explore how people make decisions using 1M Voices, a public collection of interviews from around the world. Compare groups, read answers in context, and follow links to the interviews. You can search and draft a research plan without a Cookiy account. Connect a Cookiy workspace to edit interview guides, recruit participants, track AI-moderated interviews, and review results. Some actions incur fees.",
+    "shortDescription": "Find out what people think",
+    "longDescription": "How do people use AI in daily life? What makes someone switch phones? Search 1M Voices (One Million Voices), Cookiy Labs’ public library of thousands of interviews about everyday life around the world. Compare experiences across countries and age groups, read answers in people’s own words, and follow links to the original interviews.\n\nYou can search interviews, plan a study, and draft an interview guide without a Cookiy account. For questions that need fresh interviews, connect a Cookiy workspace to recruit real participants, run AI-moderated interviews, and generate a report from their responses. Some actions incur fees.",
     "developerName": "Cookiy Labs",
     "category": "Productivity",
     "capabilities": [
@@ -33,13 +33,13 @@
       "Plan interviews",
       "Manage studies",
       "Recruit participants",
-      "Read study results"
+      "Generate and read reports"
     ],
     "websiteURL": "https://cookiy.ai",
     "privacyPolicyURL": "https://cookiy.ai/privacy/",
     "termsOfServiceURL": "https://cookiy.ai/terms/",
     "defaultPrompt": [
-      "Search 1M Voices for how people choose a new phone. Cite examples.",
+      "How do people in different countries use AI in everyday life? Show me examples from real interviews.",
       "Draft a neutral interview guide about why new users leave during onboarding.",
       "Check the progress of my latest Cookiy study."
     ],
@@ -53,16 +53,16 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Discover public interviews without a login",
-              "prompt": "What public studies are available in 1M Voices? Include interview counts and dates.",
-              "tools_triggered": "voices_studies",
-              "expected_behavior": "List current studies and coverage without requesting a Cookiy connection."
+              "description": "Compare everyday AI use and attitudes across countries",
+              "prompt": "How often do people in Brazil, India, and Japan use AI, what do they use it for, and how do they feel about it? Give me examples from each country.",
+              "tools_triggered": "voices_studies, voices_query, voices_search, voices_interview",
+              "expected_behavior": "Without signing in, compare usage frequency, everyday tasks, and attitudes among respondents in each country. Check examples in context and link to interviews from each country. Keep conclusions specific to the people interviewed."
             },
             {
-              "description": "Verify a respondent count",
-              "prompt": "Use 1M Voices to count respondents in the largest public study and compare that count with the published total.",
+              "description": "Compare online shopping habits by age",
+              "prompt": "Are younger shoppers more likely than older shoppers to do most of their everyday shopping online? Show me the percentages by age group.",
               "tools_triggered": "voices_studies, voices_query",
-              "expected_behavior": "Select one study, count its respondents, and explain any difference from its listed count."
+              "expected_behavior": "For each age group, show the number who shop mostly online, the number with a usable answer, and the percentage. Keep mixed shopping separate from mostly online and explain what the comparison shows in this sample."
             },
             {
               "description": "Check examples in context",
@@ -77,23 +77,23 @@
               "expected_behavior": "Request linking when needed. Read activity for the newest accessible study, or explain that the workspace has no studies."
             },
             {
-              "description": "Review recruitment pricing without a launch",
-              "prompt": "What are the current per-participant interview rates in my Cookiy workspace? Do not start recruitment.",
-              "tools_triggered": "get_workspace_info",
-              "expected_behavior": "Read pricing and summarize the applicable duration tiers in USD without starting recruitment."
+              "description": "Run a qualitative study from recruitment through reporting",
+              "prompt": "Create and launch a study on why people cancel streaming subscriptions, recruit 10 US adults who canceled in the past month for AI-moderated interviews, and generate a report once all 10 interviews are complete.",
+              "tools_triggered": "get_workspace_info, create_study, get_study, preview_recruitment, confirm_recruitment, list_interviews, generate_report",
+              "expected_behavior": "Connect the workspace if needed. Check pricing and obtain approval before paid actions. Create the study, show the recruitment preview for 10 eligible adults and the total cost, and wait for separate approval before launching. On follow-up, check interview status. If fewer than 10 real interviews are complete, report progress. Once all 10 are complete, check for an existing report and generate one if needed, excluding simulations. Verify readiness before sharing findings."
             }
           ],
           "negative": [
             {
-              "description": "General device advice",
+              "description": "Give setup instructions directly. No interview evidence is needed to change a device setting.",
               "prompt": "How do I change the brightness on my phone?"
             },
             {
-              "description": "Unrelated writing",
+              "description": "Rewrite the supplied text directly. It requires no research or access to a workspace.",
               "prompt": "Rewrite this sentence in plain English: Our team conducts weekly retrospectives."
             },
             {
-              "description": "Unrelated scheduling",
+              "description": "Treat this as a reminder request. A job interview is outside the scope of user research.",
               "prompt": "Remind me tomorrow to attend my job interview."
             }
           ]
