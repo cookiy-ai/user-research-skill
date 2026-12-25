@@ -1,7 +1,7 @@
 {
   "name": "cookiy-user-research",
   "displayName": "User Research by Cookiy Labs",
-  "description": "Search a vast, growing library of real interviews to learn what people think and do, or run your own AI-moderated study from recruitment to report. Before each interview, participants must agree to a consent form explaining how their audio and video may be recorded and analyzed.",
+  "description": "How do people use AI in daily life? What makes someone switch phones? Search 1M Voices (One Million Voices), Cookiy Labs’ growing public library of interviews about everyday life around the world. Compare experiences across countries and age groups, read answers in people’s own words, and follow links to the original interviews. You can search without a Cookiy account.\n\nFor questions that need fresh interviews, connect a Cookiy workspace to create a study, refine your interview guide, and recruit real participants for AI-moderated interviews. Preview the eligible audience and cost before approving recruitment. Track progress, review transcripts, and generate a report from participants’ responses in Claude. Before each interview, participants review a consent form that explains how their audio and video may be recorded and analyzed, and must explicitly agree before proceeding.",
   "author": {
     "name": "Cookiy Labs",
     "email": "support@cookiy.com",
@@ -23,6 +23,6 @@
   "supportUrl": "https://github.com/cookiy-ai/user-research-skill/issues",
   "privacyPolicyUrl": "https://cookiy.ai/privacy/",
   "termsOfServiceUrl": "https://cookiy.ai/terms/",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "documentationUrl": "https://github.com/cookiy-ai/user-research-skill/tree/claude-plugin/plugins/cookiy-research"
 }
