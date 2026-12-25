@@ -32,6 +32,6 @@ Read the report and check quotes against the transcripts in Claude. Open the sam
 
 ## Connection, data, and support
 
-Enable the Cookiy connector in Claude. It connects to Cookiy’s remote MCP server at `https://s-api.cookiy.ai/mcp`. Public searches send topics and filters to 1M Voices through Cookiy. Keep private information out of public searches. Workspace tools send study inputs to Cookiy and can return transcripts, recording links, and reports to Claude.
+Enable the Cookiy connector in Claude. It connects to Cookiy’s remote MCP server at `https://s-api.cookiy.ai/mcp/claude`. Public searches send topics and filters to 1M Voices through Cookiy. Keep private information out of public searches. Workspace tools send study inputs to Cookiy and can return transcripts, recording links, and reports to Claude.
 
 [Privacy policy](https://cookiy.ai/privacy/) · [Terms of service](https://cookiy.ai/terms/) · [Report an issue](https://github.com/cookiy-ai/user-research-skill/issues) · [Contact Cookiy Labs](mailto:support@cookiy.com)

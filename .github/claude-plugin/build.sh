@@ -9,7 +9,7 @@ archive=$(python3 openai/build.py)
 unzip -q "$archive" 'skills/*' assets/logo.png LICENSE -d "$out"
 cp .github/claude-plugin/README.md "$out/"
 
-# Only portable metadata and the endpoint belong in Claude's manifests.
+# Only portable metadata belongs in Claude's plugin manifest.
 jq -s '(.[0] | {
   name, displayName: .interface.displayName, description, author, homepage,
   repository, license, keywords,
@@ -18,9 +18,10 @@ jq -s '(.[0] | {
   privacyPolicyUrl: .interface.privacyPolicyURL,
   termsOfServiceUrl: .interface.termsOfServiceURL
 }) + .[1]' openai/plugin.json .github/claude-plugin/listing.json > "$out/.claude-plugin/plugin.json"
-jq '{mcpServers: {cookiy: {type: "http", url: .mcpServers.cookiy.url}}}' openai/mcp.json > "$out/.mcp.json"
+# Claude uses an HTTP 401 challenge for sign-in. Keep OpenAI's tool-level challenge on /mcp.
+cp .github/claude-plugin/mcp.json "$out/.mcp.json"
 
 test -s "$out/skills/$(jq -er .name "$out/.claude-plugin/plugin.json")/SKILL.md"
 test -s "$out/$(jq -er .icon "$out/.claude-plugin/plugin.json")"
 jq -e '.version | test("^[0-9]+[.][0-9]+[.][0-9]+$")' "$out/.claude-plugin/plugin.json"
-jq -e '.mcpServers.cookiy.url | startswith("https://")' "$out/.mcp.json"
+jq -e '.mcpServers.cookiy.url | startswith("https://") and endswith("/mcp/claude")' "$out/.mcp.json"
