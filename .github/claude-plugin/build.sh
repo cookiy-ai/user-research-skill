@@ -12,7 +12,11 @@ cp .github/claude-plugin/README.md "$out/"
 # Only portable metadata and the endpoint belong in Claude's manifests.
 jq -s '(.[0] | {
   name, displayName: .interface.displayName, description, author, homepage,
-  repository, license, keywords
+  repository, license, keywords,
+  icon: .interface.logo,
+  supportUrl: .interface.supportURL,
+  privacyPolicyUrl: .interface.privacyPolicyURL,
+  termsOfServiceUrl: .interface.termsOfServiceURL
 }) + .[1]' openai/plugin.json .github/claude-plugin/listing.json > "$out/.claude-plugin/plugin.json"
 jq '{mcpServers: {cookiy: {type: "http", url: .mcpServers.cookiy.url}}}' openai/mcp.json > "$out/.mcp.json"
 
