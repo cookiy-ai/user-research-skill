@@ -24,9 +24,9 @@
   "interface": {
     "displayName": "User Research by Cookiy Labs",
     "shortDescription": "Find out what people think",
-    "longDescription": "How do people use AI in daily life? What makes someone switch phones? Search 1M Voices (One Million Voices), Cookiy Labs’ ever-growing public library of interviews about everyday life around the world. Compare experiences across countries and age groups, read answers in people’s own words, and follow links to the original interviews.\n\nYou can search interviews, plan a study, and draft an interview guide without a Cookiy account. For questions that need fresh interviews, connect a Cookiy workspace to recruit real participants, run AI-moderated interviews, and generate a report from their responses. Some actions incur fees.",
+    "longDescription": "How do people use AI in daily life? What makes someone switch phones? Search 1M Voices (One Million Voices), Cookiy Labs’ ever-growing public library of interviews about everyday life around the world. Compare experiences across countries and age groups, read answers in people’s own words, and follow links to the original interviews.\n\nYou can search interviews, plan a study, and draft an interview guide without a Cookiy account. For questions that need fresh interviews, connect a Cookiy workspace to recruit real participants, run AI-moderated interviews, and generate a report from their responses.",
     "developerName": "Cookiy Labs",
-    "category": "Productivity",
+    "category": "Education & Research",
     "capabilities": [
       "Search public interviews",
       "Compare respondent groups",
