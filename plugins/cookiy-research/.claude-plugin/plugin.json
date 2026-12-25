@@ -1,7 +1,7 @@
 {
   "name": "cookiy-user-research",
   "displayName": "User Research by Cookiy Labs",
-  "description": "Search a vast, growing library of real interviews to learn what people think and do, or run your own AI-moderated study from recruitment to report.",
+  "description": "Search a vast, growing library of real interviews to learn what people think and do, or run your own AI-moderated study from recruitment to report. Before each interview, participants must agree to a consent form explaining how their audio and video may be recorded and analyzed.",
   "author": {
     "name": "Cookiy Labs",
     "email": "support@cookiy.com",
@@ -23,6 +23,6 @@
   "supportUrl": "https://github.com/cookiy-ai/user-research-skill/issues",
   "privacyPolicyUrl": "https://cookiy.ai/privacy/",
   "termsOfServiceUrl": "https://cookiy.ai/terms/",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "documentationUrl": "https://github.com/cookiy-ai/user-research-skill/tree/claude-plugin/plugins/cookiy-research"
 }
