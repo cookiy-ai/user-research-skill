@@ -7,7 +7,7 @@
 Call `voices_studies` with `view=list`. Match topic, audience and time period. Keep the same `study_id` for all calls within a study. If several studies apply, analyze each separately and organize the answer by finding. Never pool their counts or average their percentages.
 
 - Use `overview` for dates, coverage and languages. Use `questions` to check wording, answered counts and separate follow-ups. Respondents can see different questions.
-- Use `variables` with one to five `question_codes` to check coding instructions, sample size and exact tag definitions. For truncated results, narrow the request. Use `schema` for column types and screener values. Reserve `describe` for a request for full metadata.
+- Use `variables` with batches of one to five `question_codes` to check coding instructions, sample size and exact tag definitions. For truncated results, narrow the request. Use `schema` for column types and screener values. Reserve `describe` for a request for full metadata.
 - If the topic is missing, say what is missing. Do not treat a nearby topic as direct evidence.
 
 ## Count respondents
