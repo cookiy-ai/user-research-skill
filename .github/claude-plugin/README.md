@@ -20,6 +20,8 @@ When you need to hear from a specific audience, ask Claude to turn your question
 
 Connect your Cookiy workspace when Claude prompts you to sign in. Create a study, review the guide, and see how many people match your criteria and what recruitment would cost. Cookiy recruits real participants and conducts the interviews, asking follow-up questions based on each person’s answers.
 
+Before each interview, Cookiy shows participants a consent form that explains how their audio and video may be recorded and analyzed for research. Participants must select **Agree** to continue. If they select **Decline**, the interview ends before recording starts.
+
 > Create a study on why people cancel streaming subscriptions. Recruit 10 US adults who canceled in the past month for AI-moderated interviews. Show me the guide and total cost before inviting anyone.
 
 Review the scope and cost before approving a paid action. Launching recruitment requires separate approval and may bill your saved payment method.
