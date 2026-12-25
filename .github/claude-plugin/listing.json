@@ -1,4 +1,5 @@
 {
   "version": "2.0.0",
-  "documentationUrl": "https://github.com/cookiy-ai/user-research-skill/tree/claude-plugin/plugins/cookiy-research"
+  "documentationUrl": "https://github.com/cookiy-ai/user-research-skill/tree/claude-plugin/plugins/cookiy-research",
+  "description": "Search a vast, growing library of real interviews to learn what people think and do, or run your own AI-moderated study from recruitment to report. Before each interview, participants must agree to a consent form explaining how their audio and video may be recorded and analyzed."
 }
