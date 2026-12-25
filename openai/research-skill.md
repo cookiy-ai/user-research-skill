@@ -7,8 +7,8 @@ description: >
   about everyday life worldwide. Use for any stage of qualitative user research
   or customer discovery, from planning a study and writing screeners or interview
   guides to recruiting real participants, running AI-moderated interviews,
-  reviewing transcripts, and generating research reports. Users do not need
-  to mention Cookiy or 1M Voices.
+  reviewing transcripts, and generating research reports. Also use this skill
+  whenever the user mentions Cookiy or requests any action on the Cookiy platform.
 ---
 
 # User research with Cookiy
