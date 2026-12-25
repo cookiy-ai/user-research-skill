@@ -1,57 +1,42 @@
 # User Research by Cookiy Labs
 
-Why do people order takeout when they planned to cook? Search real interviews
-in 1M Voices, ask Cookiy to interview people who changed their dinner plans
-this week, then survey a larger group to see how often it happens. You can
-do all three in the same Claude conversation.
+What makes people trust an AI assistant with a personal decision? Search
+[1M Voices](https://1mvoices.com/), Cookiy Labs’ growing public library of
+real interviews about everyday life. Compare experiences across countries
+or age groups and trace findings back to the original interviews.
 
-## Explore 1M Voices and plan a study without an account
+## Get started in Claude
 
-Search [1M Voices](https://1mvoices.com/), Cookiy Labs’ public library of
-interviews with people around the world. Ask Claude to compare groups, find
-examples in respondents’ own words, and link back to the interviews. You can
-also draft a research plan, a screening questionnaire, or an interview guide.
-Neither search nor planning requires a Cookiy account or API key.
+Enable the plugin and its Cookiy connector. You can search public interviews
+and draft research plans, screeners, and interview guides without a Cookiy
+account. Some original interview pages require sign-in.
 
-> Search 1M Voices for reasons people give for ordering food instead of
-> cooking. Show me three contrasting examples with sources.
+> How do people in different countries use AI in daily life? Compare what
+> they trust it to do and link to the interviews behind each finding.
 
-> Design a 20-minute interview about the last time someone changed their
-> dinner plans. Include a screener and follow-up questions.
+> Draft a 20-minute interview guide about a time someone chose to ignore
+> advice from an AI assistant. Start with their most recent experience.
 
-## Run interviews and surveys with a Cookiy account
+## Run an AI-moderated study
 
-**Ask your own follow-up questions.** Pilot the guide with synthetic
-participants, then recruit real people through Cookiy or invite your own
-customers. Cookiy conducts interviews in parallel and asks follow-ups based
-on each person's answers. Review the study report in Claude or open the same
-study in the [Cookiy web app](https://cookiy.ai/) to replay interviews.
+For workspace actions, sign in to Cookiy when Claude prompts you. Create
+a study, refine its guide, and preview the eligible audience and cost.
+Review the scope and price before approving any paid action. Recruitment
+requires separate approval and may bill your saved payment method.
 
-> Find 10 people who switched from cooking to takeout this week. Show me the
-> estimated recruitment cost and available pool before inviting anyone.
+> Create a study about ignoring AI advice. Show me the guide and estimate
+> the cost of recruiting 10 people who did this in the last month.
 
-**Measure how often it happens.** Turn interview findings into a multilingual
-survey with branching questions and check responses as they come in.
+Once interviews are complete, ask Claude to review transcripts and generate
+a report. Open the same study in [Cookiy](https://cookiy.ai/) to replay
+interviews and share findings with your team.
 
-> Draft a survey to find out how often people switch from cooking to ordering
-> food. Ask about delivery fees only if they ordered. Show me the draft before
-> publishing.
+## Data and support
 
-## Setup and data
+The plugin uses Cookiy’s remote MCP server at `https://s-api.cookiy.ai/mcp`.
+Public searches send topics and filters to 1M Voices through Cookiy. Keep
+private information out of public searches. Workspace tools send study
+inputs to Cookiy and can return transcripts, recording links, and reports
+to Claude.
 
-- **1M Voices** sends search terms and filters to `app.1mvoices.com`. Some
-  full interview pages require sign-in. Claude may also fetch product
-  information from `cookiy.ai`.
-- **Cookiy studies** require Node.js 18+ and the Cookiy CLI. If the CLI is
-  missing, the skill directs Claude to install `@cookiyai/cookiy-cli` globally
-  from npm. `cookiy save-token` stores the sign-in token locally. Keep it out
-  of chat. The CLI sends study inputs and requests to `s-api.cookiy.ai`.
-- **Costs** may apply to recruitment, interviews, and other study operations.
-  Review the scope and price before confirming a paid action.
-
-If a request fails, check network access and, for Cookiy studies, your sign-in.
-See the [setup guide](https://cookiy.ai/agent-skill/) or
-[report a bug](https://github.com/cookiy-ai/user-research-skill/issues).
-For account or privacy questions, email [support@cookiy.com](mailto:support@cookiy.com).
-
-[Privacy policy](https://cookiy.ai/privacy/) · [Terms of service](https://cookiy.ai/terms/)
+[Privacy policy](https://cookiy.ai/privacy/) · [Terms of service](https://cookiy.ai/terms/) · [Support](mailto:support@cookiy.com)

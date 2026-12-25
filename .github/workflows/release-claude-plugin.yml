@@ -1,20 +1,35 @@
 name: Release Claude plugin
 
-# Claude Directory tracks plugins/user-research on the generated claude-plugin branch.
-# Keep the root skill, marketplace symlinks and ZIP release on main independent.
+# Only the directory branch gets the remote skill. Keep main's marketplace
+# and standalone CLI skill installation paths independent.
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
-concurrency: release-claude-plugin
+env:
+  PLUGIN_PATH: plugins/cookiy-research
 
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash .github/claude-plugin/build.sh "$RUNNER_TEMP/dist/$PLUGIN_PATH"
+      - run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate --profile directory --strict "$RUNNER_TEMP/dist/$PLUGIN_PATH"
+
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency: release-claude-plugin
     runs-on: ubuntu-latest
     steps:
       # Queued runs and manual reruns should always publish the latest main.
@@ -24,31 +39,13 @@ jobs:
           fetch-depth: 0
 
       - name: Build a self-contained directory plugin
-        shell: bash
-        run: |
-          plugin=plugins/user-research
-          out="$RUNNER_TEMP/dist/$plugin"
-          skill="$out/skills/user-research-cookiy"
-          mkdir -p "$out/.claude-plugin" "$out/assets" "$skill"
-          # Add directory-only listing fields to the shared plugin manifest.
-          jq -s '.[0] + .[1]' "$plugin/.claude-plugin/plugin.json" .github/claude-plugin/listing.json \
-            > "$out/.claude-plugin/plugin.json"
-          cp "$plugin/assets/logo.png" "$out/assets/"
-          test -s "$out/$(jq -er .icon "$out/.claude-plugin/plugin.json")"
-          cp LICENSE .github/claude-plugin/README.md "$out/"
-          cp -R SKILL.md references "$skill/"
-
-          if [[ -n $(find "$out" -type l -print -quit) ]]; then
-            echo "::error::Claude plugin files must not be symlinks"
-            exit 1
-          fi
-          jq -e '.name and (.version | test("^[0-9]+[.][0-9]+[.][0-9]+$"))' "$out/.claude-plugin/plugin.json"
+        run: bash .github/claude-plugin/build.sh "$RUNNER_TEMP/dist/$PLUGIN_PATH"
 
       - name: Publish only changed plugin files
         shell: bash
         run: |
           source_sha=$(git rev-parse HEAD)
-          manifest=plugins/user-research/.claude-plugin/plugin.json
+          manifest="$PLUGIN_PATH/.claude-plugin/plugin.json"
           requested=$(jq -r .version "$RUNNER_TEMP/dist/$manifest")
           current=''
           git config user.name 'github-actions[bot]'
@@ -56,7 +53,10 @@ jobs:
 
           if git show-ref --verify --quiet refs/remotes/origin/claude-plugin; then
             git switch --no-track -c claude-plugin origin/claude-plugin
-            current=$(jq -r .version "$manifest")
+            # The first MCP release replaces the old plugins/user-research tree.
+            if [[ -f "$manifest" ]]; then
+              current=$(jq -r .version "$manifest")
+            fi
           else
             git switch --orphan claude-plugin
           fi
