@@ -23,33 +23,27 @@ name = listing["name"]
 if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
     raise ValueError("Expected a lowercase, hyphen-separated skill name")
 
-# Generate SKILL.md only inside the ZIP so other skill installers find just the original.
-body = (source / "instructions.md").read_text(encoding="utf-8")
+# Replace only the frontmatter in the archive. Preserve the shared body byte for byte.
+skill = (root / "SKILL.md").read_bytes()
+header = re.match(rb"---\r?\n.*?\r?\n---\r?\n", skill, re.DOTALL)
+if not header or not skill[header.end():].strip():
+    raise ValueError("Expected frontmatter and a body in SKILL.md")
 files = {
-    "SKILL.md": f"---\n{metadata}\n---\n\n{body}",
-    "LICENSE": (root / "LICENSE").read_text(encoding="utf-8"),
-    "references/cookiy/cookiy.md": (source / "cookiy.md").read_text(encoding="utf-8"),
+    "SKILL.md": f"---\n{metadata}\n---\n".encode() + skill[header.end():],
+    "LICENSE": (root / "LICENSE").read_bytes(),
 }
-# Follow only the skill's referenced guides. Keep the shared documents unchanged.
-pending = ["SKILL.md", "references/cookiy/cookiy.md"]
-while pending:
-    path = pending.pop()
-    content = files[path]
-    if not content.strip() or "billing checkout" in content:
-        raise ValueError(f"Empty file or checkout instructions in {path}")
-    targets = re.findall(r"@(references/[\w./-]+\.md)\b", content)
-    for link in re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", content):
-        if "://" not in link:
-            targets.append(posixpath.join(posixpath.dirname(path), link))
-    for target in targets:
-        target = posixpath.normpath(target)
-        if target in files:
+for guide in (root / "references").rglob("*.md"):
+    if guide.is_symlink():
+        raise ValueError(f"Expected a regular reference file: {guide}")
+    files[guide.relative_to(root).as_posix()] = guide.read_bytes()
+
+for path, content in files.items():
+    for link in re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", content.decode()):
+        if "://" in link:
             continue
-        document = (root / target).resolve()
-        if not target.startswith("references/") or not document.is_relative_to(root / "references"):
-            raise ValueError(f"Reference outside references/: {target}")
-        files[target] = document.read_text(encoding="utf-8")
-        pending.append(target)
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
+        if not files.get(target, b"").strip():
+            raise ValueError(f"Missing reference in {path}: {link}")
 
 output = root / "dist" / f"{name}-workbuddy.zip"
 output.parent.mkdir(exist_ok=True)
