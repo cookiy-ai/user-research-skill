@@ -31,15 +31,29 @@ jobs:
             cmp "$GITHUB_WORKSPACE/SKILL.md" "$installed/SKILL.md"
             diff -r "$GITHUB_WORKSPACE/references" "$installed/references"
           done
-      - name: Check committed Cursor files against the shared skill
+      - name: Verify Cursor discovery and the shared MCP package
         run: |
-          python3 .github/cursor-plugin/sync.py
           plugin=plugins/cookiy-user-research
+          jq -e --arg path "./$plugin" '
+            .name == "cookiy-ai" and
+            any(.plugins[]; .name == "cookiy-user-research" and .source == $path)
+          ' .cursor-plugin/marketplace.json
+          jq -e '
+            .name == "cookiy-user-research" and .skills == "./skills/" and
+            .mcpServers == "./mcp.json" and .logo == "./assets/logo.png"
+          ' "$plugin/.cursor-plugin/plugin.json"
+          jq -e '.mcpServers.cookiy.url | startswith("https://")' "$plugin/mcp.json"
           test -s "$plugin/README.md"
           test "$(find "$plugin" -name SKILL.md)" = "$plugin/skills/cookiy-user-research/SKILL.md"
           test -z "$(find "$plugin" -type l)"
-          if [[ -n $(git status --porcelain -- .cursor-plugin "$plugin") ]]; then
-            git status --short
-            echo 'Run python3 .github/cursor-plugin/sync.py and commit the refreshed files.'
-            exit 1
-          fi
+      - name: Check that all three packages share the same research content
+        run: |
+          skill=skills/cookiy-user-research
+          source=plugins/cookiy-user-research
+          bash .github/claude-plugin/build.sh "$RUNNER_TEMP/claude"
+          unzip -q "$(python3 openai/build.py)" -d "$RUNNER_TEMP/openai"
+          diff -r "$RUNNER_TEMP/claude/skills" "$RUNNER_TEMP/openai/skills"
+          diff -r "$source/$skill/references" "$RUNNER_TEMP/claude/$skill/references"
+          for client in claude openai; do
+            cmp "$source/assets/logo.png" "$RUNNER_TEMP/$client/assets/logo.png"
+          done

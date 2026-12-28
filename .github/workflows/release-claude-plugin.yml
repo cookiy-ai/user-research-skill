@@ -1,7 +1,6 @@
 name: Release Claude plugin
 
-# Only the directory branch gets the remote skill. Keep main's marketplace
-# and standalone CLI skill installation paths independent.
+# Publish the remote plugin separately from main's CLI-based Claude marketplace.
 on:
   pull_request:
   push:

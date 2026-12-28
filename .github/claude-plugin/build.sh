@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Reuse the validated remote skill without exposing another SKILL.md on main.
+# Package the shared MCP skill directly for the Claude directory.
 set -euo pipefail
 
 out=${1:?Pass an empty directory for the Claude plugin}
 mkdir -p "$out"
 mkdir "$out/.claude-plugin"
-archive=$(python3 openai/build.py)
-unzip -q "$archive" 'skills/*' assets/logo.png LICENSE -d "$out"
+python3 plugins/remote_skill.py "$out"
 cp .github/claude-plugin/README.md "$out/"
 
 # Only portable metadata belongs in Claude's plugin manifest.
