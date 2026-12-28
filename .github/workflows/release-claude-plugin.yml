@@ -1,6 +1,6 @@
 name: Release Claude plugin
 
-# Publish the remote plugin separately from main's CLI-based Claude marketplace.
+# Publish the official directory plugin on the claude-plugin branch.
 on:
   pull_request:
   push:
@@ -52,7 +52,6 @@ jobs:
 
           if git show-ref --verify --quiet refs/remotes/origin/claude-plugin; then
             git switch --no-track -c claude-plugin origin/claude-plugin
-            # The first MCP release replaces the old plugins/user-research tree.
             if [[ -f "$manifest" ]]; then
               current=$(jq -r .version "$manifest")
             fi
