@@ -1,0 +1,22 @@
+name: user-research-cookiy
+display_name: Cookiy 海外用户研究
+display_name_en: Cookiy Global User Research
+description: >-
+  当用户想了解海外用户的真实想法、使用习惯和购买决策，比较不同市场的需求，或为出海产品验证假设时使用。
+  也适用于检索 1M Voices 真人访谈、设计调研方案和访谈提纲、筛选并招募海外受访者、开展 AI 主持的访谈或多语言问卷调查、分析访谈记录和生成研究报告，以及管理 Cookiy 项目。
+description_zh: >-
+  海外用户为什么选竞品？哪些功能值得付费？出海团队可以检索 1M Voices 全球真人访谈库，比较不同市场的需求，追溯访谈出处。
+  也可以用 Cookiy 招募海外用户，让 AI 用当地语言访谈，再用中文总结发现。
+description_en: >-
+  Search real interviews in 1M Voices to compare how people choose and pay for products across markets.
+  Recruit participants with Cookiy, run AI-moderated interviews in their language, and review the findings in yours.
+examples_zh:
+  - 美国和日本的用户平时怎么用 AI？从真人访谈里找几个具体例子，附上出处。
+  - 我们的记账 App 准备进入巴西。帮我设计一份访谈提纲，了解用户为什么放弃记账，给我中葡双语版。
+  - 我想访谈 10 位最近取消过健身 App 订阅的美国用户。先看看能招到多少人、要花多少钱，等我确认后再招募。
+examples_en:
+  - How do people in the US and Japan use AI in daily life? Show examples from real interviews with sources.
+  - We're launching a budgeting app in Brazil. Draft an interview guide in Chinese and Brazilian Portuguese to find out why people stop tracking expenses.
+  - I want to interview 10 US users who recently cancelled a fitness app subscription. Check availability and cost, then wait for my approval before recruiting.
+version: "1.0.0"
+author: Cookiy Labs

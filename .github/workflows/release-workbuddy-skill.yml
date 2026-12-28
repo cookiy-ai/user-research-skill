@@ -1,0 +1,54 @@
+name: Release WorkBuddy skill
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install PyYAML==6.0.3
+      - run: python3 workbuddy/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbuddy-skill
+          path: dist/user-research-cookiy-workbuddy.zip
+          if-no-files-found: error
+
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency: release-workbuddy-skill
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: workbuddy-skill
+      - name: Publish the ZIP to a separate GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          if [[ $(git rev-parse FETCH_HEAD) != "$GITHUB_SHA" ]]; then
+            echo 'Skipping a superseded build'
+            exit 0
+          fi
+          git tag -f workbuddy-latest
+          git push origin workbuddy-latest --force
+          if ! gh release view workbuddy-latest >/dev/null 2>&1; then
+            gh release create workbuddy-latest --verify-tag --latest=false \
+              --title "WorkBuddy skill ZIP" --notes "Standalone Cookiy skill for WorkBuddy."
+          fi
+          gh release upload workbuddy-latest user-research-cookiy-workbuddy.zip --clobber
