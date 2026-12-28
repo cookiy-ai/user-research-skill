@@ -23,27 +23,46 @@ name = listing["name"]
 if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
     raise ValueError("Expected a lowercase, hyphen-separated skill name")
 
-# Replace only the frontmatter in the archive. Preserve the shared body byte for byte.
+# Use the original instructions with the WorkBuddy listing fields.
 skill = (root / "SKILL.md").read_bytes()
 header = re.match(rb"---\r?\n.*?\r?\n---\r?\n", skill, re.DOTALL)
 if not header or not skill[header.end():].strip():
     raise ValueError("Expected frontmatter and a body in SKILL.md")
-files = {
+documents = {
     "SKILL.md": f"---\n{metadata}\n---\n".encode() + skill[header.end():],
     "LICENSE": (root / "LICENSE").read_bytes(),
 }
 for guide in (root / "references").rglob("*.md"):
     if guide.is_symlink():
         raise ValueError(f"Expected a regular reference file: {guide}")
-    files[guide.relative_to(root).as_posix()] = guide.read_bytes()
+    documents[guide.relative_to(root).as_posix()] = guide.read_bytes()
 
-for path, content in files.items():
-    for link in re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", content.decode()):
+
+# WorkBuddy permits only <skill>/references/<file>. Resolve links against
+# their source location before moving the guides, preserving optional anchors.
+def packaged_path(path):
+    return f"references/{posixpath.basename(path)}" if path.startswith("references/") else path
+
+
+def rewrite_links(path, content):
+    def replace(match):
+        link = match.group(1)
         if "://" in link:
-            continue
+            return link
         target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
-        if not files.get(target, b"").strip():
+        if not documents.get(target, b"").strip():
             raise ValueError(f"Missing reference in {path}: {link}")
+        return posixpath.relpath(packaged_path(target), posixpath.dirname(packaged_path(path)))
+
+    return re.sub(r"(?<=\]\()([^)#\n]+\.md)(?=[)#])", replace, content.decode()).encode()
+
+
+files = {}
+for path, content in documents.items():
+    dest = packaged_path(path)
+    if dest in files:
+        raise ValueError(f"Duplicate WorkBuddy filename: {dest}")
+    files[dest] = rewrite_links(path, content) if path.endswith(".md") else content
 
 output = root / "dist" / f"{name}-workbuddy.zip"
 output.parent.mkdir(exist_ok=True)
