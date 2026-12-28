@@ -97,44 +97,27 @@ Want to know whether the same trade-off applies to **your product**? Keep going 
 
 ## Install
 
-### Claude Cowork / Code Desktop
+### 1. Install the official plugin
 
-1. `Customize` > `Personal Plugins` > `+` > `Create Plugin` > `Add marketplace`, input `cookiy-ai/user-research-skill`, click `Sync`
-2. `Plugins` > `Personal`, click `+` on `User Research by Cookiy Labs`
-3. (**Claude Cowork only**) Enable network access: `Profile` (bottom left) > `Settings` > `Capabilities` > `Code execution and file creation` > turn on `Allow network egress`, then set `Domain allowlist` to `All domains` — or add `s-api.cookiy.ai`, `1mvoices.com`, and `app.1mvoices.com` under `Additional allowed domains`.
+#### Claude
 
-### Claude Chat Desktop
+[Open User Research by Cookiy Labs in Claude](https://claude.ai/customize/plugins/id/0cc0c957-50d4-4c11-8bf2-0754566e86f4%40anthropic-plugin-directory) and click **Add**.
 
-1. Download the [Skill ZIP file](https://github.com/cookiy-ai/user-research-skill/releases/download/latest/user-research-cookiy-skill.zip)
-2. In the app: `Customize` > `Skills` > `+` > `Create Skill` > `Upload a skill`
-3. Enable network access: `Profile` (bottom left) > `Settings` > `Capabilities` > `Code execution and file creation` > turn on `Allow network egress`, then set `Domain allowlist` to `All domains` — or add `s-api.cookiy.ai`, `1mvoices.com`, and `app.1mvoices.com` under `Additional allowed domains`.
+You can also open **Explore plugins** in Claude, search for `Cookiy User Research`, and click **Add** on **User Research by Cookiy Labs**.
 
-### Claude Code Terminal
+### 2. Install the skill directly with npx
 
-```bash
-/plugin marketplace add cookiy-ai/user-research-skill
-/plugin install cookiy-user-research@cookiy-ai
-/reload-plugins
-```
-
-**Upgrading from `user-research`?** Run `/plugin marketplace update cookiy-ai` and `/reload-plugins`. If the plugin is missing, run the install command above with the new name.
-
-**Optional — enable auto-update:** `/plugin`, then choose `Marketplaces` tab > `cookiy-ai` > `Enable auto-update`
-
-### Codex / Cursor / OpenClaw / Other Agents
+Run the following command in your terminal to install the skill globally for supported agents.
 
 ```bash
 npx cookiy-ai
 ```
 
-Or follow your agent's skill installation instructions to install manually.
-
 ---
 
 ## Usage
 
-- In Claude Code, use `/cookiy-user-research:user-research-cookiy` for the plugin or `/user-research-cookiy` for a standalone skill install.
-- Or just describe your research goal — your agent will load the skill automatically based on semantic matching.
+Describe your research goal in plain language. If you installed the standalone skill in Claude Code, you can also run `/user-research-cookiy`.
 
 ---
 
