@@ -97,7 +97,9 @@ Want to know whether the same trade-off applies to **your product**? Keep going 
 
 ## Install
 
-### 1. Install the official plugin
+**Choose one installation method.** Either option works on its own.
+
+### Option A — Install the official plugin
 
 #### Claude
 
@@ -105,7 +107,7 @@ Want to know whether the same trade-off applies to **your product**? Keep going 
 
 You can also open **Explore plugins** in Claude, search for `Cookiy User Research`, and click **Add** on **User Research by Cookiy Labs**.
 
-### 2. Install the skill directly with npx
+### Option B — Install the standalone skill with npx
 
 Run the following command in your terminal to install the skill globally for supported agents.
 
