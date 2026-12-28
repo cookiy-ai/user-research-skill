@@ -1,0 +1,59 @@
+name: Validate Cursor plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify standalone skill installation
+        env:
+          DISABLE_TELEMETRY: '1'
+        run: |
+          for mode in "" "--full-depth"; do
+            dest=$(mktemp -d)
+            cd "$dest"
+            npx --yes skills@1.12.2 add "$GITHUB_WORKSPACE" ${mode:+"$mode"} -a codex --copy -y --json > results.json
+            jq -e 'map([.name, .status]) == [["user-research-cookiy", "installed"]]' results.json
+            installed=.agents/skills/user-research-cookiy
+            cmp "$GITHUB_WORKSPACE/SKILL.md" "$installed/SKILL.md"
+            diff -r "$GITHUB_WORKSPACE/references" "$installed/references"
+          done
+      - name: Verify Cursor discovery and the shared MCP package
+        run: |
+          plugin=plugins/cookiy-user-research
+          jq -e --arg path "./$plugin" '
+            .name == "cookiy-ai" and
+            any(.plugins[]; .name == "cookiy-user-research" and .source == $path)
+          ' .cursor-plugin/marketplace.json
+          jq -e '
+            .name == "cookiy-user-research" and .skills == "./skills/" and
+            .mcpServers == "./mcp.json" and .logo == "./assets/logo.png"
+          ' "$plugin/.cursor-plugin/plugin.json"
+          jq -e '.mcpServers.cookiy.url | startswith("https://")' "$plugin/mcp.json"
+          test -s "$plugin/README.md"
+          test "$(find "$plugin" -name SKILL.md)" = "$plugin/skills/cookiy-user-research/SKILL.md"
+          test -z "$(find "$plugin" -type l)"
+      - name: Check that all three packages share the same research content
+        run: |
+          skill=skills/cookiy-user-research
+          source=plugins/cookiy-user-research
+          bash .github/claude-plugin/build.sh "$RUNNER_TEMP/claude"
+          unzip -q "$(python3 openai/build.py)" -d "$RUNNER_TEMP/openai"
+          diff -r "$RUNNER_TEMP/claude/skills" "$RUNNER_TEMP/openai/skills"
+          diff -r "$source/$skill/references" "$RUNNER_TEMP/claude/$skill/references"
+          for client in claude openai; do
+            cmp "$source/assets/logo.png" "$RUNNER_TEMP/$client/assets/logo.png"
+          done

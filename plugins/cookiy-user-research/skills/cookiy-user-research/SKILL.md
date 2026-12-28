@@ -1,4 +1,6 @@
 ---
+metadata:
+  internal: "true"
 name: cookiy-user-research
 description: >
   Use when real interviews can help answer questions about what people think,

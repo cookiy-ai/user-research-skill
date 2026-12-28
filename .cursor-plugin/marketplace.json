@@ -1,0 +1,14 @@
+{
+  "name": "cookiy-ai",
+  "owner": {
+    "name": "Cookiy Labs",
+    "email": "support@cookiy.com",
+    "url": "https://cookiy.ai"
+  },
+  "plugins": [
+    {
+      "name": "cookiy-user-research",
+      "source": "./plugins/cookiy-user-research"
+    }
+  ]
+}
