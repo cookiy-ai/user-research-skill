@@ -1,0 +1,45 @@
+name: Validate Cursor plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify standalone skill installation
+        env:
+          DISABLE_TELEMETRY: '1'
+        run: |
+          for mode in "" "--full-depth"; do
+            dest=$(mktemp -d)
+            cd "$dest"
+            npx --yes skills@1.12.2 add "$GITHUB_WORKSPACE" ${mode:+"$mode"} -a codex --copy -y --json > results.json
+            jq -e 'map([.name, .status]) == [["user-research-cookiy", "installed"]]' results.json
+            installed=.agents/skills/user-research-cookiy
+            cmp "$GITHUB_WORKSPACE/SKILL.md" "$installed/SKILL.md"
+            diff -r "$GITHUB_WORKSPACE/references" "$installed/references"
+          done
+      - name: Check committed Cursor files against the shared skill
+        run: |
+          python3 .github/cursor-plugin/sync.py
+          plugin=plugins/cookiy-user-research
+          test -s "$plugin/README.md"
+          test "$(find "$plugin" -name SKILL.md)" = "$plugin/skills/cookiy-user-research/SKILL.md"
+          test -z "$(find "$plugin" -type l)"
+          if [[ -n $(git status --porcelain -- .cursor-plugin "$plugin") ]]; then
+            git status --short
+            echo 'Run python3 .github/cursor-plugin/sync.py and commit the refreshed files.'
+            exit 1
+          fi

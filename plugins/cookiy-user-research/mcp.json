@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "cookiy": {
+      "url": "https://s-api.cookiy.ai/mcp/claude"
+    }
+  }
+}
