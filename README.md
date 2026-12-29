@@ -99,17 +99,21 @@ Want to know whether the same trade-off applies to **your product**? Keep going 
 
 **Choose one installation method.** Either option works on its own.
 
-### Option A — Install the official plugin
+### Option A — Install from your app's store
 
 #### Claude
 
 [Open User Research by Cookiy Labs in Claude](https://claude.ai/customize/plugins/id/0cc0c957-50d4-4c11-8bf2-0754566e86f4%40anthropic-plugin-directory) and click **Add**.
 
-You can also open **Explore plugins** in Claude, search for `Cookiy User Research`, and click **Add** on **User Research by Cookiy Labs**.
+You can also open **Explore → Plugins** in Claude, search for `Cookiy Labs`, and click **Add** on **User Research by Cookiy Labs**.
+
+#### WorkBuddy
+
+[Open Cookiy 海外用户研究 in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=fIAFzqiAu0tS7S962Tzlns&sig=vkuOsSucN4q0eXn1) and click **在 WorkBuddy 打开**.
 
 ### Option B — Install the standalone skill with npx
 
-Run the following command in your terminal to install the skill globally for supported agents.
+For Codex, Cursor and any other agent, run the following command in your terminal to install the skill globally.
 
 ```bash
 npx cookiy-ai
